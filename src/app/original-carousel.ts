@@ -39,6 +39,7 @@ export function startCarousel(slider: HTMLElement) {
     child instanceof HTMLElement && child.tagName !== "STYLE");
   if (slides.length < 2) return () => {};
 
+  const feedbackCarousel = slider.hasAttribute("data-feedback-carousel");
   const viewport = document.createElement("div");
   const track = document.createElement("div");
   viewport.className = "original-carousel-viewport flickity-viewport";
@@ -63,9 +64,10 @@ export function startCarousel(slider: HTMLElement) {
   const align = settings.cellAlign === "left" ? "start" : settings.cellAlign === "right" ? "end" : settings.cellAlign;
   const carousel = EmblaCarousel(viewport, {
     align: align ?? "center",
-    loop: settings.wrapAround,
+    loop: settings.wrapAround && !feedbackCarousel,
     dragFree: settings.freeScroll,
     watchDrag: settings.draggable !== false,
+    ...(feedbackCarousel && { duration: 18 }),
     dragThreshold: settings.dragThreshold,
     direction: settings.rightToLeft ? "rtl" : "ltr",
     containScroll: settings.contain && !settings.wrapAround ? "trimSnaps" : false,
@@ -89,6 +91,12 @@ export function startCarousel(slider: HTMLElement) {
     const count = carousel.scrollSnapList().length;
     const nextIndex = settings.wrapAround ? (index + count) % count : Math.max(0, Math.min(index, count - 1));
     if (nextIndex === carousel.selectedScrollSnap()) return;
+
+    // Use one animation engine for the affected sliders, including when cells loop or are dragged.
+    if (feedbackCarousel) {
+      carousel.scrollTo(nextIndex, reducedMotion.matches || nextIndex !== index);
+      return;
+    }
 
     const target = slides[nextIndex];
     const previousCenter = center(target);
@@ -131,8 +139,9 @@ export function startCarousel(slider: HTMLElement) {
       dot.classList.toggle("is-selected", index === selected);
       dot.firstElementChild?.setAttribute("aria-current", index === selected ? "true" : "false");
     });
-    prev.disabled = !api.canScrollPrev();
-    next.disabled = !api.canScrollNext();
+    const canRewind = feedbackCarousel && settings.wrapAround;
+    prev.disabled = !canRewind && !api.canScrollPrev();
+    next.disabled = !canRewind && !api.canScrollNext();
     const heights = slides.map((slide) => parseFloat(getComputedStyle(slide).height) || slide.offsetHeight);
     const height = settings.adaptiveHeight ? heights[selected] : Math.max(...heights);
     if (height) viewport.style.height = `${height}px`;
@@ -183,7 +192,7 @@ export function startCarousel(slider: HTMLElement) {
     if (!settings.autoPlay || stopped || hovered || document.hidden || reducedMotion.matches) return;
     timer = window.setTimeout(() => {
       if (slider.getClientRects().length) {
-        select(carousel.canScrollNext() ? carousel.selectedScrollSnap() + 1 : 0);
+        select(settings.wrapAround || carousel.canScrollNext() ? carousel.selectedScrollSnap() + 1 : 0);
       }
       scheduleAutoplay();
     }, playDelay);
