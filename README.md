@@ -36,3 +36,5 @@ npx wrangler pages deploy out
 Form thêm một dòng vào tab **Landing Page - mới**. Cột A–F ghi tên, số điện thoại, nguồn LDP, cơ sở, ngày tạo và giờ tạo theo giờ Việt Nam. Số điện thoại nội địa ghi kiểu số theo dữ liệu hiện có, số có dấu `+` ghi dạng văn bản. Cột Z–AD ghi `gclid`, `utm_source`, `utm_medium`, `utm_campaign` và `utm_term` khi có. Cột G–Y để trống tại dòng mới để dành cho vận hành và báo cáo. Các dòng cũ được giữ nguyên.
 
 Trang cảm ơn chỉ mở sau khi Google Sheets xác nhận ghi thành công.
+
+Danh sách tỉnh thành và cơ sở trong form lấy từ [API chi nhánh đã công bố](https://cuahang.facewashfox.com/api/branches?published=true). Form đọc qua `/api/branches` và làm mới mỗi phút khi trang đang hiển thị. API đặt lịch xác thực chi nhánh theo cùng nguồn trước khi ghi Google Sheets.

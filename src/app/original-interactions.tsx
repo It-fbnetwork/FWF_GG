@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import { branches, stores, storeBranch, storeCity } from "../site";
+import { stores, storeBranch, storeCity } from "../site";
+import type { BranchDirectory } from "../booking-branches";
 import { trackingFields } from "../booking-tracking";
 import type { LayoutSlug } from "./original-page";
 import { startCarousel } from "./original-carousel";
@@ -18,16 +19,16 @@ function selectField(form: HTMLFormElement, name: string) {
   return form.elements.namedItem(name) as HTMLSelectElement | null;
 }
 
-function setBranches(form: HTMLFormElement, city: string, branch?: string) {
+function setBranches(form: HTMLFormElement, directory: BranchDirectory, city: string, branch = "") {
   const field = selectField(form, formNames.branch);
   if (!field) return;
-  const options = [...(branches[city] ?? [])];
-  if (branch && !options.includes(branch)) options.unshift(branch);
+  const options = Object.hasOwn(directory, city) ? directory[city] : [];
   field.replaceChildren(
     new Option(city ? "-- Chọn cơ sở --" : "Chọn tỉnh thành trước", ""),
     ...options.map((item) => new Option(item, item)),
   );
-  field.value = branch ?? "";
+  field.value = options.includes(branch) ? branch : "";
+  field.disabled = !options.length;
 }
 
 function startCountdowns(root: HTMLElement) {
@@ -100,7 +101,57 @@ export function OriginalInteractions({ slug }: { slug: LayoutSlug }) {
       carouselObserver.observe(carousel);
     }
     cleanup.push(() => carouselObserver.disconnect());
-    for (const form of root.querySelectorAll<HTMLFormElement>("form[data-booking]")) {
+    const forms = Array.from(root.querySelectorAll<HTMLFormElement>("form[data-booking]"));
+    const branchRequest = new AbortController();
+    let directory: BranchDirectory = {};
+    let directorySignature: string | undefined;
+    let loadingBranches = false;
+
+    async function refreshBranches() {
+      if (!forms.length || loadingBranches || document.hidden) return;
+      loadingBranches = true;
+      try {
+        const response = await fetch("/api/branches", { signal: branchRequest.signal, cache: "no-store" });
+        if (!response.ok) throw new Error("Branch directory unavailable");
+        const result = await response.json() as { ok: boolean; branches: BranchDirectory };
+        if (!result.ok || !result.branches) throw new Error("Invalid branch directory");
+        const signature = JSON.stringify(result.branches);
+        if (directorySignature === signature) return;
+        directorySignature = signature;
+        directory = result.branches;
+        const cities = Object.keys(directory);
+        for (const form of forms) {
+          const city = selectField(form, formNames.city);
+          if (!city) continue;
+          const previousCity = city.value || form.dataset.preferredCity || "";
+          const previousBranch = selectField(form, formNames.branch)?.value || form.dataset.preferredBranch;
+          city.replaceChildren(
+            new Option(cities.length ? "Chọn tỉnh thành" : "Hiện chưa có cơ sở", ""),
+            ...cities.map((value) => new Option(value, value)),
+          );
+          city.disabled = !cities.length;
+          city.value = cities.includes(previousCity) ? previousCity : "";
+          setBranches(form, directory, city.value, previousBranch);
+        }
+      } catch {
+        if (!branchRequest.signal.aborted && !Object.keys(directory).length) {
+          directorySignature = undefined;
+          for (const form of forms) {
+            selectField(form, formNames.city)?.replaceChildren(new Option("Chưa tải được tỉnh thành", ""));
+          }
+        }
+      } finally {
+        loadingBranches = false;
+      }
+    }
+
+    for (const form of forms) {
+      const city = selectField(form, formNames.city);
+      if (city) {
+        city.replaceChildren(new Option("Đang tải tỉnh thành…", ""));
+        city.disabled = true;
+      }
+      setBranches(form, directory, "");
       const label = document.createElement("label");
       label.className = "original-booking-honeypot";
       label.setAttribute("aria-hidden", "true");
@@ -112,6 +163,17 @@ export function OriginalInteractions({ slug }: { slug: LayoutSlug }) {
       label.append(input);
       form.append(label);
       cleanup.push(() => label.remove());
+    }
+
+    if (forms.length) {
+      void refreshBranches();
+      const timer = window.setInterval(refreshBranches, 60_000);
+      document.addEventListener("visibilitychange", refreshBranches);
+      cleanup.push(() => {
+        branchRequest.abort();
+        window.clearInterval(timer);
+        document.removeEventListener("visibilitychange", refreshBranches);
+      });
     }
 
     const menu = root.querySelector<HTMLElement>("#main-menu");
@@ -206,11 +268,12 @@ export function OriginalInteractions({ slug }: { slug: LayoutSlug }) {
       const name = modal.querySelector("h3")?.textContent?.trim();
       const store = stores.find((item) => item.name === name);
       if (form && store) {
-        form.dataset.store = store.name;
         const city = storeCity(store);
         const cityField = selectField(form, formNames.city);
-        if (cityField) cityField.value = city;
-        setBranches(form, city, storeBranch(store));
+        form.dataset.preferredCity = city;
+        form.dataset.preferredBranch = storeBranch(store);
+        if (cityField) cityField.value = Object.hasOwn(directory, city) ? city : "";
+        setBranches(form, directory, cityField?.value ?? "", form.dataset.preferredBranch);
       }
       modal.querySelector<HTMLElement>("input:not([type=hidden])")?.focus();
     }
@@ -282,7 +345,9 @@ export function OriginalInteractions({ slug }: { slug: LayoutSlug }) {
     function onChange(event: Event) {
       const field = event.target;
       if (field instanceof HTMLSelectElement && field.name === formNames.city && field.form) {
-        setBranches(field.form, field.value);
+        delete field.form.dataset.preferredCity;
+        delete field.form.dataset.preferredBranch;
+        setBranches(field.form, directory, field.value);
       }
     }
 
@@ -295,6 +360,12 @@ export function OriginalInteractions({ slug }: { slug: LayoutSlug }) {
       const data = new FormData(form);
       const submit = form.querySelector<HTMLInputElement>("[type=submit]");
       const output = form.querySelector<HTMLElement>(".wpcf7-response-output");
+      if (!data.get(formNames.city) || !data.get(formNames.branch)) {
+        if (output) output.textContent = "Vui lòng chọn tỉnh thành và cơ sở. Nếu chưa thấy danh sách, hãy thử lại.";
+        form.classList.add("invalid");
+        void refreshBranches();
+        return;
+      }
       form.classList.remove("invalid", "failed", "sent");
       form.classList.add("submitting");
       if (submit) submit.disabled = true;
@@ -309,7 +380,6 @@ export function OriginalInteractions({ slug }: { slug: LayoutSlug }) {
             city: data.get(formNames.city),
             branch: data.get(formNames.branch),
             combo: data.get(formNames.combo),
-            store: form.dataset.store,
             website: data.get("website"),
             ...tracking,
           }),

@@ -1,4 +1,5 @@
-import { branches, campaigns, combos, storeBranch, storeCity, stores } from "./site";
+import { campaigns, combos } from "./site";
+import { getBookingBranches } from "./booking-branches";
 
 import { appendBooking, type BookingEnv } from "./booking-sheet";
 import { trackingFields } from "./booking-tracking";
@@ -33,23 +34,26 @@ export async function handleBooking(request: Request, env: BookingEnv) {
   const branch = field("branch");
   const source = field("source");
   const combo = field("combo");
-  const store = field("store");
 
   if (field("website") || !sources.has(source) || name.length < 2 || name.length > 30 || !/^\+?\d{9,12}$/.test(phone)) {
     return invalid();
   }
-  if (source === "chi-nhanh") {
-    if (!stores.some((item) => item.name === store && storeCity(item) === city && storeBranch(item) === branch)) return invalid();
-  } else if (!Object.hasOwn(branches, city) || !branches[city].includes(branch)) {
-    return invalid();
-  }
-  if (source === "home" && !combos.includes(combo)) return invalid();
+  if (!city || !branch || (source === "home" && !combos.includes(combo))) return invalid();
 
   const email = env.GOOGLE_SERVICE_ACCOUNT_EMAIL?.trim();
   const privateKey = env.GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY?.trim();
   if (!email || !privateKey) {
     return error(503, "Kênh đăng ký trực tuyến chưa sẵn sàng. Vui lòng gọi 088 986 6666.");
   }
+  try {
+    const branches = await getBookingBranches();
+    if (!Object.hasOwn(branches, city) || !branches[city].includes(branch)) {
+      return error(400, "Danh sách chi nhánh đã thay đổi. Vui lòng tải lại trang và chọn cơ sở.");
+    }
+  } catch {
+    return error(503, "Chưa tải được danh sách chi nhánh. Vui lòng thử lại sau.");
+  }
+
   const tracking = Object.fromEntries(trackingFields.map((key) => [key, field(key).slice(0, 512)]));
 
   try {
