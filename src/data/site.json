@@ -1,0 +1,443 @@
+{
+  "pages": {
+    "acne": {
+      "title": "ACNE – Chăm sóc da mụn chuẩn y khoa 539K"
+    },
+    "combo-4-399k": {
+      "title": "Combo 4 – Một giá cân Ba dịch vụ chỉ 399k"
+    },
+    "combo-9-689k": {
+      "title": "Combo 9 – Một giá cân Mọi dịch vụ chỉ 689k tại Face Wash Fox"
+    },
+    "home": {
+      "title": "Ưu đãi hấp dẫn tại Face Wash Fox"
+    },
+    "hyal-power": {
+      "title": "Hyal Power Boost Pro – Da căng bóng tức thì"
+    },
+    "mesoless": {
+      "title": "MESO – Đẹp rạng ngời với MESO KHÔNG KIM chỉ từ 999k"
+    },
+    "pdrn": {
+      "title": "PDRN Concentrate Nano Reboost – Phục hồi chuyên sâu, tái tạo nền da khỏe"
+    },
+    "thankyou": {
+      "title": "thankyou"
+    }
+  },
+  "stores": [
+    {
+      "name": "Đảo Ngọc Ngũ Xã",
+      "address": "Tầng lửng Shophouse, số 58A Nam Tràng, Phường Trúc Bạch, Quận Ba Đình, TP.Hà Nội",
+      "map": "https://maps.app.goo.gl/MBQUcJjZ4jQaJbjk8",
+      "district": "Ba Đình",
+      "region": "MIỀN Bắc"
+    },
+    {
+      "name": "Lotte Liễu Giai",
+      "address": "Tầng 2, Lotte Department Store, Tòa nhà Lotte Center, 54 Liễu Giai, Quận Ba Đình, TP.Hà Nội",
+      "map": "https://maps.app.goo.gl/R9naScgiTEPZip2i9",
+      "district": "Ba Đình",
+      "region": "MIỀN Bắc"
+    },
+    {
+      "name": "Kosmo Tây Hồ",
+      "address": "Chung cư Newtatco, Shophouse S17, Kosmo Tây Hồ, Xuân La, Bắc Từ Liêm, TP.Hà Nội",
+      "map": "https://maps.app.goo.gl/myu3NTCeSsWzh4Lw6",
+      "district": "Bắc Từ Liêm",
+      "region": "MIỀN Bắc"
+    },
+    {
+      "name": "Starlake",
+      "address": "Shophouse 903B - TM1 - 3, tầng 1, Tòa nhà 903, lô H9-CT1, Khu trung tâm Khu đô thị Tây Hồ Tây, TP.Hà Nội",
+      "map": "https://maps.app.goo.gl/659H5EBb7pnut7Nn6",
+      "district": "Bắc Từ Liêm",
+      "region": "MIỀN Bắc"
+    },
+    {
+      "name": "Vincom Plaza Bắc Từ Liêm",
+      "address": "Gian hàng B1-08, tầng B1, số 234 Phạm Văn Đồng, P. Phú Diễn, TP.Hà Nội",
+      "map": "https://maps.app.goo.gl/aU5VGLX3JTD7MEQ18",
+      "district": "Bắc Từ Liêm",
+      "region": "MIỀN Bắc"
+    },
+    {
+      "name": "Vincom Phạm Ngọc Thạch",
+      "address": "L4-04, Tầng 04, Vincom Center Phạm Ngọc Thạch, 02 Phạm Ngọc Thạch, P Kim Liên, Quận Đống Đa, TP.Hà Nội",
+      "map": "https://maps.app.goo.gl/7UE7LumB5KTtAnT26",
+      "district": "Đống Đa",
+      "region": "MIỀN Bắc"
+    },
+    {
+      "name": "Aeon Mall Hà Đông",
+      "address": "T105-1 Tổ dân phố Hoàng Văn Thụ, Phường Dương Nội, TP. Hà Nội",
+      "map": "https://maps.app.goo.gl/VwbiXLefxRSV3gnv5",
+      "district": "Dương Nội",
+      "region": "MIỀN Bắc"
+    },
+    {
+      "name": "Vincom Center Bà Triệu",
+      "address": "191 Bà Triệu, Quận Hai Bà Trưng, TP.Hà Nội",
+      "map": "https://maps.app.goo.gl/av65a6vViV9F7hkX9",
+      "district": "Hai Bà Trưng",
+      "region": "MIỀN Bắc"
+    },
+    {
+      "name": "Times City",
+      "address": "Vinhomes Park Hill Times City - 458 Phố Minh Khai, Phường Vĩnh Tuy, TP.Hà Nội",
+      "map": "https://maps.app.goo.gl/apTdgDTu8xjzQpnr7",
+      "district": "Hai Bà Trưng",
+      "region": "MIỀN Bắc"
+    },
+    {
+      "name": "Hanoi Tower",
+      "address": "69 P. Thợ Nhuộm, Cửa Nam, Hoàn Kiếm, TP.Hà Nội",
+      "map": "https://maps.app.goo.gl/jqPxA5Deer3SAnco7",
+      "district": "Hoàn Kiếm",
+      "region": "MIỀN Bắc"
+    },
+    {
+      "name": "Vinhomes Westpoint - W2 01S01",
+      "address": "Số 1 Đỗ Đức Dục, Quận Nam Từ Liêm, TP.Hà Nội",
+      "map": "https://maps.app.goo.gl/jBWo5t3f2VBdz1RG9",
+      "district": "Nam Từ Liêm",
+      "region": "MIỀN Bắc"
+    },
+    {
+      "name": "Vincom SkyLake",
+      "address": "L2-07, Tầng L2, Vincom Plaza Skylake, Khu đô thị mới Cầu Giấy, P Mỹ Đình 1, Quận Nam Từ Liêm, TP.Hà Nội",
+      "map": "https://maps.app.goo.gl/dmvhuiyh2JQyiZMX6",
+      "district": "Nam Từ Liêm",
+      "region": "MIỀN Bắc"
+    },
+    {
+      "name": "Smart City",
+      "address": "Shophouse SA1.01.S18 Vinhome Smart City, phường Tây Mỗ, TP.Hà Nội",
+      "map": "https://maps.app.goo.gl/g752brWm8DjSdp419",
+      "district": "Tây Mỗ",
+      "region": "MIỀN Bắc"
+    },
+    {
+      "name": "Aeon Mall",
+      "address": "Glam Beautique - Tầng 1 10 Võ Nguyên Giáp, Phường Lê Chân, TP. Hải Phòng",
+      "map": "https://maps.app.goo.gl/nqyzsVWsPjdUk8rG7",
+      "district": "Hải Phòng",
+      "region": "MIỀN Bắc"
+    },
+    {
+      "name": "Vincom Plaza Imperia",
+      "address": "Số 1 đường Hà Nội, phường Hồng Bàng, TP. Hải Phòng",
+      "map": "https://maps.app.goo.gl/94kCEMr7jDh1adoL9",
+      "district": "Hải Phòng",
+      "region": "MIỀN Bắc"
+    },
+    {
+      "name": "177 Trần Phú",
+      "address": "177 Trần Phú, Hải Châu, TP. Đà Nẵng",
+      "map": "https://maps.app.goo.gl/woGQzHHHqRKXBLE27",
+      "district": "Đà Nẵng",
+      "region": "MIỀN Trung"
+    },
+    {
+      "name": "Aeon Mall Thanh Khê",
+      "address": "Glam Beautique - Lô T104-B Tầng 1, Trung tâm Cao ốc Phức hợp Nguyễn Kim, số 46 đường Điện Biên Phủ, Phường Thanh Khê, TP. Đà Nẵng",
+      "map": "https://maps.app.goo.gl/B1i6SeGouz39jFpV6",
+      "district": "Đà Nẵng",
+      "region": "MIỀN Trung"
+    },
+    {
+      "name": "GoldCoast",
+      "address": "Tầng 4, TTTM Goldcoast, Số 01 Trần Hưng Đạo, Phường Lộc Thọ, TP. Nha Trang",
+      "map": "https://maps.app.goo.gl/wY9wuovSYFEv9X2UA",
+      "district": "Nha Trang",
+      "region": "MIỀN Trung"
+    },
+    {
+      "name": "Võ Thị Sáu",
+      "address": "100 đường Võ Thị Sáu, Phường Tân Định, Quận 1, TP.HCM",
+      "map": "https://maps.app.goo.gl/6T9qyzBtrQ2VYCV89",
+      "district": "Quận 1",
+      "region": "MIỀN Nam"
+    },
+    {
+      "name": "NOWZONE Fashion Mall",
+      "address": "TTTM Nowzone – Lầu 1-118, 235, Nguyễn Văn Cừ, P.Nguyễn Cư Trinh, Quận 1, TP.HCM",
+      "map": "https://maps.app.goo.gl/6VDocrXE8VQBzm8Q8",
+      "district": "Quận 1",
+      "region": "MIỀN Nam"
+    },
+    {
+      "name": "1B Sương Nguyệt Ánh",
+      "address": "1B Sương Nguyệt Ánh, P. Bến Thành, Quận 1, TP.HCM",
+      "map": "https://maps.app.goo.gl/93emWb912GC4znLD6",
+      "district": "Quận 1",
+      "region": "MIỀN Nam"
+    },
+    {
+      "name": "MVillage - Thi Sách",
+      "address": "Số 26 Thi Sách, P. Bến Nghé, Quận 1, TP.HCM",
+      "map": "https://maps.app.goo.gl/R6BFaqrFAxrXmp6N8",
+      "district": "Quận 1",
+      "region": "MIỀN Nam"
+    },
+    {
+      "name": "Marina",
+      "address": "Tầng 2 - L2.03, 2 Tôn Đức Thắng, Phường Sài Gòn, Quận 1, TP.HCM",
+      "map": "https://maps.app.goo.gl/zG2MhLDKgn1cjbVaA",
+      "district": "Quận 1",
+      "region": "MIỀN Nam"
+    },
+    {
+      "name": "Vincom 3/2",
+      "address": "L4-03, 3C Đường 3/2, P. 10, Quận 10, TP.HCM",
+      "map": "https://maps.app.goo.gl/wAHdUEz8Gp6TYRSX8",
+      "district": "Quận 10",
+      "region": "MIỀN Nam"
+    },
+    {
+      "name": "Vincom Megamall Thảo Điền",
+      "address": "Lầu 3, Vincom Mega Mall Thảo Điền, Số 161 Võ Nguyên Giáp, P. Thảo Điền, Quận 2, TP.HCM",
+      "map": "https://maps.app.goo.gl/dA2MZuGGmpojkjB17",
+      "district": "Quận 2",
+      "region": "MIỀN Nam"
+    },
+    {
+      "name": "The Sun Avenue - SAV3",
+      "address": "28 Mai Chí Thọ, P. An Phú, Quận 2, TP.HCM",
+      "map": "https://maps.app.goo.gl/Xofmy5a9qZiAJMuo9",
+      "district": "Quận 2",
+      "region": "MIỀN Nam"
+    },
+    {
+      "name": "MVillage - Trương Định",
+      "address": "14 Trương Định, Toà nhà M – Village, Phường 6, Quận 3, TP.HCM",
+      "map": "https://maps.app.goo.gl/CSykBaFuZKKA1HzS6",
+      "district": "Quận 3",
+      "region": "MIỀN Nam"
+    },
+    {
+      "name": "The Everrich Infinity",
+      "address": "290 An Dương Vương, Phường 4, Quận 5, TP. Hồ Chí Minh",
+      "map": "https://maps.app.goo.gl/or388URTX4cvN9rG8",
+      "district": "Quận 5",
+      "region": "MIỀN Nam"
+    },
+    {
+      "name": "Crescent Mall",
+      "address": "101 Tôn Dật Tiên, Phường Tân Phú, Quận 7, TP.Hồ Chí Minh",
+      "map": "https://maps.app.goo.gl/9DDjTcWtCiumJyZw9",
+      "district": "Quận 7",
+      "region": "MIỀN Nam"
+    },
+    {
+      "name": "The Symphony",
+      "address": "Tòa M6, Midtown Phú Mỹ Hưng, Đường 16, Tân Phú, Quận 7, TP. Hồ Chí Minh",
+      "map": "https://maps.app.goo.gl/6mUTTXmAPV7j9wPm6",
+      "district": "Quận 7",
+      "region": "MIỀN Nam"
+    },
+    {
+      "name": "SC VivoCity",
+      "address": "Tầng 2, SC VivoCity, 1058 Nguyễn Văn Linh, Tân Phong, Quận 7, TP.HCM",
+      "map": "https://maps.app.goo.gl/dG8Fsu36wdXfSKgC8",
+      "district": "Quận 7",
+      "region": "MIỀN Nam"
+    },
+    {
+      "name": "Parc Mall",
+      "address": "Tầng G, Glam Beautique, Lô [COS-03], 547-549, Tạ Quang Bửu, P.4, Q.8, TP.HCM",
+      "map": "https://maps.app.goo.gl/74a65wSnLVawDJ3o7",
+      "district": "Quận 8",
+      "region": "MIỀN Nam"
+    },
+    {
+      "name": "Aeon Mall Bình Tân",
+      "address": "Tầng trệt, Aeon Mall Bình Tân, 1 Đ. Số 17A, Bình Trị Đông B, Bình Tân, TP.Hồ Chí Minh",
+      "map": "https://maps.app.goo.gl/ETMxne7ikuN2Zi3w5",
+      "district": "Quận Bình Tân",
+      "region": "MIỀN Nam"
+    },
+    {
+      "name": "Vincom Landmark 81",
+      "address": "Lầu 3 TTTM Landmark 81, 720A đường Điện Biên Phủ, Vinhomes Tân Cảng, Bình Thạnh, TP.HCM",
+      "map": "https://maps.app.goo.gl/DtXqbBtwqfVe5c6R9",
+      "district": "Quận Bình Thạnh",
+      "region": "MIỀN Nam"
+    },
+    {
+      "name": "Vincom Saigonres",
+      "address": "188 Đ. Nguyễn Xí, Phường 26, Bình Thạnh, TP.HCM",
+      "map": "https://maps.app.goo.gl/iJXurfG9tBzAxtx76",
+      "district": "Quận Bình Thạnh",
+      "region": "MIỀN Nam"
+    },
+    {
+      "name": "Saigon Pearl",
+      "address": "92 Nguyễn Hữu Cảnh, Saigon Pearl, Bình Thạnh, TP.HCM",
+      "map": "https://maps.app.goo.gl/Jh3bNvTKWQFeTwG38",
+      "district": "Quận Bình Thạnh",
+      "region": "MIỀN Nam"
+    },
+    {
+      "name": "Vincom Plaza - Phan Văn Trị",
+      "address": "Lầu 3, 12 Phan Văn Trị, Phường 5, Quận Gò Vấp, TP.Hồ Chí Minh",
+      "map": "https://maps.app.goo.gl/N1b566Q8kPToXHN77",
+      "district": "Quận Gò Vấp",
+      "region": "MIỀN Nam"
+    },
+    {
+      "name": "Vincom Plaza - Quang Trung",
+      "address": "Lầu 2, 190 Quang Trung, Phường 10, Quận Gò Vấp, TP.Hồ Chí Minh",
+      "map": "https://maps.app.goo.gl/VR3AmUxsYBfWMv3WA",
+      "district": "Quận Gò Vấp",
+      "region": "MIỀN Nam"
+    },
+    {
+      "name": "Hoa Lan - Phú Nhuận",
+      "address": "140 Hoa Lan, Phường 2, Quận Phú Nhuận, TP. Hồ Chí Minh",
+      "map": "https://maps.app.goo.gl/Nvg7cDwppAvRAYyS6",
+      "district": "Quận Phú Nhuận",
+      "region": "MIỀN Nam"
+    },
+    {
+      "name": "The Botanica",
+      "address": "104 Phổ Quang, Phường 2, Quận Tân Bình, TP.Hồ Chí Minh",
+      "map": "https://maps.app.goo.gl/7EuixfRfcuxn1gGNA",
+      "district": "Quận Tân Bình",
+      "region": "MIỀN Nam"
+    },
+    {
+      "name": "Aeon Mall Tân Phú",
+      "address": "Tầng 2, Lô S14 TTTM Aeon Mall Celadon Tân Phú, Số 30 đường Tân Thắng, phường Sơn Kỳ, quận Tân Phú, TP. Hồ Chí Minh",
+      "map": "https://maps.app.goo.gl/eCETD8Zho8v2Su9ZA",
+      "district": "Quận Tân Phú",
+      "region": "MIỀN Nam"
+    },
+    {
+      "name": "Thiso Mall",
+      "address": "L1-17A, 10 Mai Chí Thọ, Thủ Thiêm, An Khánh, TP.HCM",
+      "map": "https://maps.app.goo.gl/STY4TDSs8HFh1cra7",
+      "district": "Thủ Thiêm",
+      "region": "MIỀN Nam"
+    },
+    {
+      "name": "Vincom Plaza - Lê Văn Việt",
+      "address": "Lầu 3, 50 Lê Văn Việt, Phường Hiệp Phú, TP.Thủ Đức",
+      "map": "https://maps.app.goo.gl/hUimQatPt8y3TcwC9",
+      "district": "Tp.Thủ Đức",
+      "region": "MIỀN Nam"
+    },
+    {
+      "name": "Vista Verde",
+      "address": "2 Phan Văn Đáng, Phường Thạnh Mỹ Lợi, TP.Thủ Đức, TP.HCM",
+      "map": "https://maps.app.goo.gl/3mPqFhgyNNdXm45E8",
+      "district": "Tp.Thủ Đức",
+      "region": "MIỀN Nam"
+    },
+    {
+      "name": "Estella Heights",
+      "address": "Tầng 3, Estella Height, 88 Song Hành, An Phú, Thủ Đức, TP.HCM",
+      "map": "https://maps.app.goo.gl/NYfHFN75W3BD2TJ3A",
+      "district": "Tp.Thủ Đức",
+      "region": "MIỀN Nam"
+    },
+    {
+      "name": "Lumiere",
+      "address": "275 Võ Nguyên Giáp, An Phú, Thủ Đức, TP.Hồ Chí Minh",
+      "map": "https://maps.app.goo.gl/4BGjFE8tkwej3sBDA",
+      "district": "Tp.Thủ Đức",
+      "region": "MIỀN Nam"
+    },
+    {
+      "name": "Đảo Kim Cương",
+      "address": "Shophouse B2.1G, Tháp 3 (Brilliant), Dự án Đảo Kim Cương, Số 01 Trần Quý Kiên, TP.HCM",
+      "map": "https://maps.app.goo.gl/YYiCEX47pB3zBeA2A",
+      "district": "Tp.Thủ Đức",
+      "region": "MIỀN Nam"
+    },
+    {
+      "name": "Vincom Mega Mall Grand Park",
+      "address": "Đường D2A, Khu đô thị, Vinhomes Grand Park, Thành phố Hồ Chí Minh",
+      "map": "https://maps.app.goo.gl/nq4xAjeFjKGM74B68",
+      "district": "Tp.Thủ Đức",
+      "region": "MIỀN Nam"
+    },
+    {
+      "name": "Joi Boutique Bãi Trước",
+      "address": "Số 04 Thống Nhất, Phường 1, TP Vũng Tàu",
+      "map": "https://maps.app.goo.gl/wL35NiH2nrfohX9u6",
+      "district": "Tp.Vũng Tàu",
+      "region": "MIỀN Nam"
+    }
+  ],
+  "branches": {
+    "Hà Nội": [
+      "Hà Nội - Vincom Center Bà Triệu",
+      "Hà Nội - Aeon Mall Hà Đông",
+      "Hà Nội - Vinhomes Westpoint - W2 01S01",
+      "Hà Nội - Đảo Ngọc Ngũ Xã",
+      "Hà Nội - Kosmo Tây Hồ",
+      "Hà Nội - Vincom SkyLake",
+      "Hà Nội - Vincom Phạm Ngọc Thạch",
+      "Hà Nội - Starlake",
+      "Hà Nội - Hanoi Tower",
+      "Hà Nội - Times City",
+      "Hà Nội - Smart City",
+      "Hà Nội - Lotte Liễu Giai",
+      "Hà Nội - Vincom Plaza Bắc Từ Liêm"
+    ],
+    "TP. Hồ Chí Minh": [
+      "TP.HCM - Parc Mall",
+      "TP.HCM - Thiso Mall",
+      "TP.HCM - Vincom Landmark 81",
+      "TP.HCM - Vincom Megamall Thảo Điền",
+      "TP.HCM - The Sun Avenue - SAV3",
+      "TP.HCM - Vincom Plaza - Phan Văn Trị",
+      "TP.HCM - Vincom Plaza - Quang Trung",
+      "TP.HCM - Vincom Plaza - Lê Văn Việt",
+      "TP.HCM - Vista Verde",
+      "TP.HCM - Crescent Mall",
+      "TP.HCM - Botanica - Phổ Quang",
+      "TP.HCM - The Everrich Infinity",
+      "TP.HCM - Hoa Lan - Phú Nhuận",
+      "TP.HCM - Võ Thị Sáu",
+      "TP.HCM - MVillage - Trương Định",
+      "TP.HCM - AEON MALL TÂN PHÚ",
+      "TP.HCM - The Symphony - Midtown M6",
+      "TP.HCM - Estella Height - Thủ Đức",
+      "TP.HCM - SC VivoCity",
+      "TP.HCM - AEON MALL Bình Tân",
+      "TP.HCM - NOWZONE Fashion Mall",
+      "TP.HCM - 1B Sương Nguyệt Ánh",
+      "TP.HCM - Marina",
+      "TP.HCM - Lumiere",
+      "TP.HCM - Đảo Kim Cương",
+      "TP.HCM - Vincom Saigonres",
+      "TP.HCM - Vincom Grand Park"
+    ],
+    "Vũng Tàu": [
+      "Vũng Tàu - Joi Boutique Bãi Trước"
+    ],
+    "Hải Phòng": [
+      "Hải Phòng - Aeon Mall - Glam Beautique",
+      "Hải Phòng - VINCOM PLAZA IMPERIA"
+    ],
+    "Đà Nẵng": [
+      "Đà Nẵng - MVillage - 177, Trần Phú, Q.Hải Châu",
+      "Đà Nẵng - Aeon Mall Thanh Khê"
+    ],
+    "Nha Trang": [
+      "Nha Trang - Face Wash Fox GoldCoast"
+    ]
+  },
+  "combos": [
+    "PDRN Concentrate Nano Reboost - hỗ trợ phục hồi chuyên sâu",
+    "Hyal Power Boost Pro - Căng bóng rạng rỡ",
+    "Burnt Skin - Hỗ trợ phục hồi da cháy nắng",
+    "Combo4 - 1 giá cân 4 dịch vụ giá chỉ từ 399k",
+    "Combo 9 - Một giá cân Mọi dịch vụ chỉ 689k",
+    "Mesoless - đẹp rạng ngời với liệu trình không kim chỉ từ 999k",
+    "Acne - chăm sóc da mụn chuyên sâu 539k"
+  ],
+  "favicon": "/media/ca7ed749-cropped-FaceWashFox-logo-design-scaled-1-32x32.webp"
+}
