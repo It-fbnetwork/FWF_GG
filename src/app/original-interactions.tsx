@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { branches, stores, storeBranch, storeCity } from "../site";
+import { trackingFields } from "../booking-tracking";
 import type { LayoutSlug } from "./original-page";
 import { startCarousel } from "./original-carousel";
 
@@ -59,11 +60,33 @@ function startCountdowns(root: HTMLElement) {
   return () => window.clearInterval(interval);
 }
 
+function bookingTracking() {
+  const params = new URLSearchParams(window.location.search);
+  const current = Object.fromEntries(trackingFields.flatMap((key) => {
+    const value = params.get(key)?.trim();
+    return value ? [[key, value.slice(0, 512)]] : [];
+  }));
+  try {
+    const storageKey = "fwf-booking-attribution";
+    if (Object.keys(current).length) sessionStorage.setItem(storageKey, JSON.stringify(current));
+    else {
+      const stored = JSON.parse(sessionStorage.getItem(storageKey) ?? "{}");
+      return Object.fromEntries(trackingFields.flatMap((key) =>
+        typeof stored?.[key] === "string" ? [[key, stored[key].slice(0, 512)]] : [],
+      ));
+    }
+  } catch {
+    return current;
+  }
+  return current;
+}
+
 export function OriginalInteractions({ slug }: { slug: LayoutSlug }) {
   useEffect(() => {
     const layout = document.getElementById("original-layout");
     if (!layout) return;
     const root: HTMLElement = layout;
+    const tracking = bookingTracking();
 
     const cleanup = [startCountdowns(root)];
     const carouselObserver = new IntersectionObserver((entries) => {
@@ -288,6 +311,7 @@ export function OriginalInteractions({ slug }: { slug: LayoutSlug }) {
             combo: data.get(formNames.combo),
             store: form.dataset.store,
             website: data.get("website"),
+            ...tracking,
           }),
         });
         const dataResponse = await response.json();

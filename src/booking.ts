@@ -1,6 +1,9 @@
 import { branches, campaigns, combos, storeBranch, storeCity, stores } from "./site";
 
-export type BookingEnv = { BOOKING_WEBHOOK_URL?: string; BOOKING_WEBHOOK_TOKEN?: string };
+import { appendBooking, type BookingEnv } from "./booking-sheet";
+import { trackingFields } from "./booking-tracking";
+
+export type { BookingEnv } from "./booking-sheet";
 const sources = new Set<string>(["home", "chi-nhanh", ...campaigns.map(([slug]) => slug)]);
 const error = (status: number, message: string) => Response.json({ ok: false, message }, { status });
 const invalid = () => error(400, "Vui lòng kiểm tra thông tin đăng ký.");
@@ -42,28 +45,20 @@ export async function handleBooking(request: Request, env: BookingEnv) {
   }
   if (source === "home" && !combos.includes(combo)) return invalid();
 
-  if (!env.BOOKING_WEBHOOK_URL) return error(503, "Kênh đăng ký trực tuyến chưa sẵn sàng. Vui lòng gọi 088 986 6666.");
+  const email = env.GOOGLE_SERVICE_ACCOUNT_EMAIL?.trim();
+  const privateKey = env.GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY?.trim();
+  if (!email || !privateKey) {
+    return error(503, "Kênh đăng ký trực tuyến chưa sẵn sàng. Vui lòng gọi 088 986 6666.");
+  }
+  const tracking = Object.fromEntries(trackingFields.map((key) => [key, field(key).slice(0, 512)]));
 
   try {
-    const url = new URL(env.BOOKING_WEBHOOK_URL);
-    if (url.protocol !== "https:") return error(503, "Kênh đăng ký trực tuyến chưa sẵn sàng.");
-    const headers = new Headers({ "Content-Type": "application/json" });
-    if (env.BOOKING_WEBHOOK_TOKEN) headers.set("Authorization", `Bearer ${env.BOOKING_WEBHOOK_TOKEN}`);
-
-    const response = await fetch(url, {
-      method: "POST",
-      headers,
-      body: JSON.stringify({
-        name, phone, city, branch, source,
-        ...(source === "home" && { combo }),
-        ...(source === "chi-nhanh" && { store }),
-      }),
-      redirect: "error",
-      signal: AbortSignal.timeout(10000),
-    });
-    if (!response.ok) return error(502, "Gửi đăng ký chưa thành công. Vui lòng thử lại.");
+    await appendBooking({ name, phone, branch, source, combo, tracking }, email, privateKey);
     return Response.json({ ok: true });
-  } catch {
+  } catch (cause) {
+    if (cause instanceof Error && /^Google (Sheets|OAuth) HTTP \d{3}$/.test(cause.message)) {
+      console.error(cause.message);
+    }
     return error(502, "Không thể gửi đăng ký lúc này. Vui lòng thử lại hoặc gọi 088 986 6666.");
   }
 }

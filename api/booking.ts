@@ -3,8 +3,8 @@ import { handleBooking } from "../src/booking";
 export default {
   fetch(request: Request) {
     return handleBooking(request, {
-      BOOKING_WEBHOOK_URL: process.env.BOOKING_WEBHOOK_URL,
-      BOOKING_WEBHOOK_TOKEN: process.env.BOOKING_WEBHOOK_TOKEN,
+      GOOGLE_SERVICE_ACCOUNT_EMAIL: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
+      GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY: process.env.GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY,
     });
   },
 };
